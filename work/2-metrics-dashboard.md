@@ -137,7 +137,8 @@ Tiêu chí "đúng hơn": con số trả lời được câu hỏi của sếp (
 - **Trợ giảng AI:** tin dồn vào 4 phút đầu video của ngày học 1–4, đỉnh ngày 1 phút thứ 3 (103 tin). Từ ngày 10 trở đi gần như không còn ai hỏi.
 - **Sổ hiểu bài:** phễu trên 317 người hoạt động từ 17/11: mở sổ 115 (36,3%), viết ≥ 1 ý 27 (8,5%), viết lại sau góp ý 17 (5,4%). Theo ngày: mỗi ngày 4–11 người mở, riêng 27/11 vọt lên 45.
 
-### C. Phân nhóm người dùng (điền ở Chặng 4)
+### C. Phân nhóm người dùng
+Xem `4-segments.md`: 4 nhóm theo số đếm hành vi. Pro 72 (12,1%), học đều 113 (19,0%), học một đợt 37 (6,2%), ghé qua 373 (62,7%). Pro không xem video nhiều hơn người học đều (trung vị 6 so với 5); 75% tin của nhóm học đều là câu bấm nút.
 
 ### Ba insight
 

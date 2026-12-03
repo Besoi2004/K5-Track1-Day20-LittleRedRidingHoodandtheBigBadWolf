@@ -31,21 +31,6 @@
 
 ## Phân bố nhãn trên toàn bộ (hoặc mẫu)
 
-## Chạy prompt v1 trên 15 tin đầu của phiếu (dùng để sửa prompt)
-
-Model: Claude Sonnet 5.5, chạy bằng một subagent của Claude Code, chỉ nhận prompt v1 và 15 tin trong một lô, không nhận nhãn tay.
-
-**Khớp bộ A với nhãn chốt: 13/15 (86,7%).** **Sau khi sửa nhãn chốt T00399 (xem dưới): 14/15 (93,3%).**
-
-**Sửa nhãn chốt T00399 từ `hoi_sau` thành `tu_hoi`.** Cả hai người đều gắn `hoi_sau` (bị từ nối "thế" lái). Khi xem lỗi v1, nhóm đọc lại luật 3 ("sang ý khác, dù cùng video, là `tu_hoi`"): tin trước hỏi các phần của prompt, tin này hỏi pipeline tuần tự, là khái niệm khác. Sửa vì **luật**, không phải vì model nói vậy. Đây là bài học: hai người khớp nhau vẫn có thể cùng sai khi luật có chỗ dễ đọc lướt. Số khớp người với người giữ nguyên 27/30, vì cả hai cùng gắn một nhãn. Bộ B chưa có nhãn tay nên chưa đo.
-
-| Mã tin | Nhãn chốt | Model gắn | Vì sao có thể sai |
-|---|---|---|---|
-| T00399 | hoi_sau | tu_hoi | Luật 3 mơ hồ về "cùng ý": tin có "thế" và nối tin trước, nhưng model coi là đã sang ý khác |
-| T00404 | ngoai_bai | tu_hoi | Từ "trật tự" bị hiểu là thứ tự học, không dùng tin trước (bảo bạn học AI đừng hỏi nữa) |
-
-15 tin sau: chưa chạy. Sau khi có v2, chạy cả v1 và v2 trên 15 tin này để so.
-
 Mẫu 300 tin, prompt v2, Claude Sonnet 5.5.
 
 | Nhãn A | Số tin | % |
@@ -69,6 +54,23 @@ Mẫu 300 tin, prompt v2, Claude Sonnet 5.5.
 | khac | 3 | 1.0% |
 
 Cả 96 tin tự điền khi bấm nút đều được gắn `bam_nut`.
+
+Nhãn B `lam_bai` chiếm 22,0% ở đây, nhưng chỉ 8% (4/50) trong mẫu 50 tin lúc dựng bộ B. Hai mẫu lấy khác nhau: mẫu 50 lấy từ toàn bộ data (từ 16/09), mẫu 300 chỉ từ 07/10. Chưa có nhãn tay bộ B nên chưa biết phần chênh này do mẫu hay do model gắn rộng hơn định nghĩa.
+
+
+## Chạy prompt v1 trên 15 tin đầu của phiếu (dùng để sửa prompt)
+
+Model: Claude Sonnet 5.5, chạy bằng một subagent của Claude Code, chỉ nhận prompt v1 và 15 tin trong một lô, không nhận nhãn tay.
+
+**Khớp bộ A với nhãn chốt: 13/15 (86,7%).** **Sau khi sửa nhãn chốt T00399 (xem dưới): 14/15 (93,3%).**
+
+**Sửa nhãn chốt T00399 từ `hoi_sau` thành `tu_hoi`.** Cả hai người đều gắn `hoi_sau` (bị từ nối "thế" lái). Khi xem lỗi v1, nhóm đọc lại luật 3 ("sang ý khác, dù cùng video, là `tu_hoi`"): tin trước hỏi các phần của prompt, tin này hỏi pipeline tuần tự, là khái niệm khác. Sửa vì **luật**, không phải vì model nói vậy. Đây là bài học: hai người khớp nhau vẫn có thể cùng sai khi luật có chỗ dễ đọc lướt. Số khớp người với người giữ nguyên 27/30, vì cả hai cùng gắn một nhãn. Bộ B chưa có nhãn tay nên chưa đo.
+
+| Mã tin | Nhãn chốt | Model gắn | Vì sao có thể sai |
+|---|---|---|---|
+| T00399 | hoi_sau | tu_hoi | Luật 3 mơ hồ về "cùng ý": tin có "thế" và nối tin trước, nhưng model coi là đã sang ý khác |
+| T00404 | ngoai_bai | tu_hoi | Từ "trật tự" bị hiểu là thứ tự học, không dùng tin trước (bảo bạn học AI đừng hỏi nữa) |
+
 
 ## So v1 và v2 trên 15 tin sau
 v1: 12/15, v2: 12/15, sai đúng ba tin giống nhau (T01301, T00350, T00421). **v2 không cải thiện.** Đây cũng là ba tin hai người gắn lệch nhau.

@@ -35,6 +35,10 @@ svg .lbl{fill:var(--text-primary);font-weight:600}
 .legend{display:flex;gap:14px;font-size:12px;color:var(--text-secondary);margin:0 0 6px}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
 .placeholder{border:1px dashed var(--border);border-radius:10px;padding:22px;color:var(--text-secondary);text-align:center}
+.tbl{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+.tbl th{font-size:11px;font-weight:600;color:var(--text-secondary);text-align:right;padding:6px 8px;border-bottom:1px solid var(--border)}
+.tbl td{text-align:right;padding:7px 8px;border-bottom:1px solid var(--grid)}
+.tbl th:first-child,.tbl td:first-child{text-align:left}
 .foot{font-size:11px;color:var(--text-secondary);margin-top:22px}
 </style>
 </head>
@@ -110,7 +114,26 @@ svg .lbl{fill:var(--text-primary);font-weight:600}
 </div>
 
 <h2>C · Phân nhóm người dùng</h2>
-<div class="placeholder">Điền ở Chặng 4: các nhóm theo mức chủ động và họ khác nhau thế nào ở ba tính năng.</div>
+<div class="grid2">
+  <div class="panel"><h3>Bao nhiêu người ở mỗi nhóm?</h3>
+    <p class="q">595 người hoạt động, chia theo số đếm hành vi (không dùng nhãn).</p>
+    <svg id="seg" viewBox="0 0 520 150" role="img" aria-label="Số người mỗi nhóm"></svg>
+    <p class="note"><b>Pro:</b> ≥ 3 ngày hoạt động và (≥ 5 tin tự viết hoặc ≥ 1 ý trong sổ). <b>Học đều:</b> ≥ 3 ngày và ≥ 1 video xem thật. <b>Học một đợt:</b> có xem thật, &lt; 3 ngày. <b>Ghé qua:</b> còn lại.</p>
+  </div>
+  <div class="panel"><h3>Các nhóm dùng ba tính năng khác nhau thế nào?</h3>
+    <p class="q">Trung vị mỗi người, trừ cột %. Ô in nghiêng là chỉ số dùng để chia nhóm.</p>
+    <table class="tbl">
+      <thead><tr><th>Nhóm</th><th>Video xem thật</th><th>Trả lời bạn học AI</th><th>Tin là câu bấm nút</th><th>Viết sổ</th></tr></thead>
+      <tbody>
+        <tr><td>Pro</td><td>6</td><td>45,8%</td><td>22,6%</td><td><i>26,4%</i></td></tr>
+        <tr><td>Học đều</td><td>5</td><td>7,1%</td><td><b>75,0%</b></td><td>0%</td></tr>
+        <tr><td>Học một đợt</td><td>2</td><td>2,7%</td><td>14,9%</td><td>5,4%</td></tr>
+        <tr><td>Ghé qua</td><td><i>0</i></td><td>2,4%</td><td>8,7%</td><td>1,6%</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Pro không xem video nhiều hơn người học đều (6 so với 5). Khác biệt nằm ở việc <b>nói chuyện với bạn học AI</b>. Người học đều hỏi AI chủ yếu bằng nút.</p>
+  </div>
+</div>
 
 <p class="foot">Nguồn: <code>work/analysis/tables/*.csv</code> (Linh: <code>tables.py</code>; Tấn: <code>north_star.py</code>). Chỉ chứa bảng đã tổng hợp, không có data gốc hay chữ người học. Tuần 30/11 chỉ có 1 ngày.</p>
 </div>
@@ -167,6 +190,11 @@ function hbar(p,x,y,w,h,fill,t){const r=Math.min(4,h/2,w);const e=el(p,'path',{d
 (()=>{const s=document.getElementById('funnel');const L=130,R=470,h=22,g=8;
  FUN.forEach(([k,n,f],i)=>{const y=i*(h+g)+4,w=n/317*(R-L);el(s,'text',{x:L-8,y:y+h/2+4,'text-anchor':'end'},k);hbar(s,L,y,w,h,f,`${k}: ${n} người`);
   el(s,'text',{x:L+w+6,y:y+h/2+4,class:'lbl'},`${n}`+(i?` · ${(n/317*100).toFixed(1).replace('.',',')}%`:''))});})();
+
+// Segments
+(()=>{const s=document.getElementById('seg');const SEG=[["Pro",72],["Học đều",113],["Học một đợt",37],["Ghé qua",373]];const L=100,R=440,h=24,g=10;
+ SEG.forEach(([k,n],i)=>{const y=i*(h+g)+4,w=n/373*(R-L);el(s,'text',{x:L-8,y:y+h/2+4,'text-anchor':'end'},k);hbar(s,L,y,w,h,'var(--series-1)',`${k}: ${n} người`);
+  el(s,'text',{x:L+w+6,y:y+h/2+4,class:'lbl'},`${n} · ${(n/595*100).toFixed(1).replace('.',',')}%`)});})();
 
 // Notebook daily lines
 (()=>{const s=document.getElementById('nb');const L=30,R=505,T=8,B=126,max=45;const X=i=>L+i/(NB.length-1)*(R-L),Y=v=>B-v/max*(B-T);
