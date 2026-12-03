@@ -31,7 +31,19 @@ Ba định nghĩa dùng chung trong bảng:
 6. **Mẫu số:** số người activation trong cùng tuần (cohort tuần), chỉ những người đã đủ thời gian để quan sát kỳ k.
 
 **Phương án đối chiếu (ngã rẽ N5, Linh tính):** "quay lại" = có hoạt động **từ 2 ngày trở lên**, tính mọi hành động của người học, theo tuần lịch ISO: 402/595 = 67,6% (đếm từ 2 `session_started` thì ra 330/595 = 55,5%). Theo tuần: 45→46 là 67,6%, 46→47 là 44,3%, 47→48 là 59,8%.
-Nhóm chọn **định nghĩa cohort ở trên cho dashboard**, vì "có hoạt động" vẫn tính cả mở video rồi bỏ, không gắn với core action. Số của Linh dùng để cho thấy con số đổi bao nhiêu khi nới lỏng định nghĩa. _(Linh cần tính số theo định nghĩa cohort để so.)_
+Nhóm chọn **định nghĩa cohort ở trên cho dashboard**, vì "có hoạt động" vẫn tính cả mở video rồi bỏ, không gắn với core action. Số của Linh dùng để cho thấy con số đổi bao nhiêu khi nới lỏng định nghĩa. 
+
+**Kết quả theo cohort** (`work/analysis/retention.py`, bảng đầy đủ ở `tables/retention_cohort.csv`; 209 người có activation):
+
+| Nhóm | Tuần 1 | Tuần 2 | Tuần 3 | Tuần 4 |
+|---|---|---|---|---|
+| Tất cả | 70/183 (38,3%) | 31/146 (21,2%) | 7/32 (21,9%) | 0/14 |
+| `khoa` trống | 70/170 (41,2%) | 30/133 (22,6%) | 7/19 (36,8%) | 0/1 |
+| K4 | 0/13 | 1/13 (7,7%) | 0/13 | 0/13 |
+| Cohort tuần 09/11 (`khoa` trống) | 55/114 (48,2%) | 26/114 (22,8%) | chưa đủ thời gian | |
+| Cohort tuần 16/11 (`khoa` trống) | 6/37 (16,2%) | chưa đủ thời gian | | |
+
+Tuần 3 và 4 mẫu quá nhỏ, không nên kết luận.
 
 **North Star:** số ngày học được chuẩn bị mỗi tuần · **Chỉ báo sớm:** tỷ lệ activation trong 7 ngày · **Chỉ số canh chừng:** % xem thật có tua qua câu hỏi, và độ trễ AI (trung vị, p90)
 
@@ -41,20 +53,27 @@ Nhóm chọn **định nghĩa cohort ở trên cho dashboard**, vì "có hoạt 
 3. **Phần lớn việc học trên Preclass diễn ra trong giờ lớp chứ không phải trước buổi lớp**, vì lượng phiên dồn vào thứ Hai 8–10h và thứ Ba 14–16h (Chặng 1). Nếu đúng, Preclass đang không làm đúng việc "học trước". Kiểm: với mỗi ngày học, % lượt xem thật rơi vào các khung giờ đỉnh so với ngoài khung giờ đỉnh. Hạn chế: data không có lịch lớp, nên khung giờ lớp chỉ là suy luận từ hành vi.
 
 ## Lọc tài khoản (Bước 2)
-Lọc những nhóm nào, dựa vào cột hay hành vi nào, bao nhiêu tài khoản, các số chính đổi bao nhiêu:
+Lọc theo cột `nhom_lop`: `dev` (5, nội bộ; hai tài khoản có 81 và 53 tin, có câu kiểu thử hệ thống) và `labcoach-k3` (21, người hỗ trợ). Còn 2.089/2.115 tài khoản.
+
+| Số chính | Trước lọc | Sau lọc |
+|---|---|---|
+| Người hoạt động (từ 07/10) | 598/2.115 (28,3%) | 595/2.089 (28,5%) |
+| Dùng trợ giảng AI | 210/598 (35,1%) | 208/595 (35,0%) |
+| Tin chat | 1.729 | 1.656 |
+| Cặp người × video xem thật | 2.105/5.029 (41,9%) | 2.096/4.950 (42,3%) |
 
 ## Năm ngã rẽ (Bước 3)
 
 | # | Ngã rẽ | Phương án chọn | Số | Phương án bỏ | Số | Vì sao chọn |
 |---|---|---|---|---|---|---|
-| N1 | Lọc tài khoản | | | | | |
-| N2 | Ai là người hoạt động, trong khoảng thời gian nào | | | | | |
-| N3 | Thế nào là xem hết (và một lượt xem là gì) | | | | | |
+| N1 | Lọc tài khoản | Bỏ nhóm `dev` (5) và `labcoach-k3` (21) | 2.089 tài khoản; hoạt động 595 (28,5%) | (a) Không lọc · (b) Bỏ thêm nhóm "(không ghi)" | (a) 598/2.115 (28,3%) · (b) 588/2.036 (28,9%) | `dev` là nội bộ, `labcoach-k3` là người hỗ trợ. "(không ghi)" không đủ bằng chứng là tài khoản thử, và bỏ ra số gần như không đổi. |
+| N2 | Ai là người hoạt động, trong khoảng thời gian nào | Từ 07/10, hành động của chính người học (02, 04, 05, 07, 08) | 595/2.089 (28,5%) | (a) Toàn bộ data · (b) Từ 07/10, tính cả lời bạn học AI (06) | (a) 683/2.089 (32,7%) · (b) 595/2.089 (28,5%) | Từ 07/10 các file 02, 04, 05, 06 đều đã ghi. File 06 là AI nói, không phải người học làm. |
+| N3 | Thế nào là xem hết (và một lượt xem là gì) | Một lượt = cặp người × video; phủ ≥ 80%, đoạn trùng tính một lần | 2.096/4.950 cặp (42,3%) | (a) Có `video_ended` · (b) Phủ ≥ 90% · (c) Cộng cả đoạn xem lại ≥ 80% · (d) Theo lượt mở | (a) 40,0% · (b) 41,1% · (c) 43,3% · (d) 2.229/9.706 (23,0%) | 63 cặp có `video_ended` nhưng phủ dưới 50%. Cộng đoạn trùng làm 947 cặp vượt 100% độ dài. Đổi 80% sang 90% số chỉ lệch 1,2 điểm. |
 | N4 | Ai dùng Sổ hiểu bài, mẫu số | **Có viết ≥ 1 ý** (có dòng trong file 07) / người hoạt động **từ 17/11** | **27/317 = 8,5%** | (a) Chỉ cần **mở tab sổ** (`so_hieu_bai_opened`), cùng mẫu số · (b) Có viết ≥ 1 ý, mẫu số **595 người hoạt động từ 07/10** · (c) Có viết ≥ 1 ý, mẫu số **2.089 tài khoản** | (a) 115/317 = 36,3% · (b) 27/595 = 4,5% · (c) 27/2.089 = 1,3% | **Tử số:** 88/115 người mở sổ không viết ý nào, nên "mở sổ" thổi phồng số dùng gấp hơn 4 lần. Core action của sổ là tự viết lại ý (Chặng 1). **Mẫu số:** sổ ra mắt 17/11, người chỉ hoạt động trước đó chưa từng có cơ hội dùng, nên chia cho 595 hay 2.089 là phạt sổ vì những người không thể dùng nó. Số phụ: 17/317 = 5,4% viết lại sau góp ý (`so_lan_nho_nhan_xet ≥ 2`). |
-| N5 | Thế nào là quay lại | | | | | |
+| N5 | Thế nào là quay lại | Cohort tuần theo tuần activation; quay lại = có video xem thật, tin tự viết hoặc ý trong sổ | Tuần 1: 70/183 (38,3%) · tuần 2: 31/146 (21,2%) | (a) ≥ 2 ngày có hoạt động · (b) ≥ 2 `session_started` | (a) 402/595 (67,6%) · (b) 330/595 (55,5%) | Hai phương án bỏ tính cả mở app hay mở video rồi bỏ, không gắn với core action. |
 
 ## Kiểm tay 10 cặp người × video (Bước 4)
-Khớp … / 10. Những trường hợp lệch và vì sao:
+Khớp 10/10 (chọn ngẫu nhiên, seed 20; bảng từng cặp ở `work/analysis/ket-qua-linh.md`). Không có cặp lệch. Hạn chế: phần đọc dấu vết do AI làm, 7/10 cặp không có đoạn phát nào, chưa thử được ca `video_ended` mà phủ thấp.
 
 ## Đối chiếu với AI (Bước 4)
 
