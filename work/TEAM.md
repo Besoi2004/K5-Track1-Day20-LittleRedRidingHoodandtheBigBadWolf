@@ -1,9 +1,9 @@
 # Nhóm
 
-| | Họ tên | GitHub |
-|---|---|---|
-| Người 1 | Linh | |
-| Người 2 | Tấn | |
+| | Họ tên | Mã học viên | GitHub |
+|---|---|---|---|
+| Người 1 | Vũ Gia Linh | 2A202603677 | vugialinh905-wq |
+| Người 2 | Nguyễn Huy Tấn | 2A202603925 | Besoi2004 |
 
 Phiếu gắn tay `data/hand_label_sheet.csv`: Linh điền cột `nhan_nguoi_1`, Tấn điền cột `nhan_nguoi_2`.
 
