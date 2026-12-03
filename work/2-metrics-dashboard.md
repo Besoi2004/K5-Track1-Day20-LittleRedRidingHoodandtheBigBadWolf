@@ -58,7 +58,7 @@ Khớp … / 10. Những trường hợp lệch và vì sao:
 
 ## Đối chiếu với AI (Bước 4)
 
-**Cách hỏi:** đưa cho AI (công cụ: _điền tên, ví dụ Gemini hay ChatGPT, có tắt dùng dữ liệu để huấn luyện_) hai file `03_videos.csv`, `04_video_events.csv` (câu 1) và `01_learners.csv`, `05_tutor_chat.csv` (câu 2), cùng `docs/data-dictionary.md`. Hỏi **nguyên văn** câu của đề, không gợi ý luật, để xem AI tự chọn ở các ngã rẽ ra sao.
+**Cách hỏi:** đưa cho AI (công cụ: **ChatGPT**) hai file `03_videos.csv`, `04_video_events.csv` (câu 1) và `01_learners.csv`, `05_tutor_chat.csv` (câu 2), cùng `docs/data-dictionary.md`. Hỏi **nguyên văn** câu của đề, không gợi ý luật, để xem AI tự chọn ở các ngã rẽ ra sao.
 
 **Câu hỏi 1:** "Bao nhiêu % người học xem hết video?"
 - Câu trả lời của AI (dán nguyên):
