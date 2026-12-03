@@ -50,22 +50,72 @@ Lọc những nhóm nào, dựa vào cột hay hành vi nào, bao nhiêu tài kh
 | N1 | Lọc tài khoản | | | | | |
 | N2 | Ai là người hoạt động, trong khoảng thời gian nào | | | | | |
 | N3 | Thế nào là xem hết (và một lượt xem là gì) | | | | | |
-| N4 | Ai dùng Sổ hiểu bài, mẫu số | | | | | |
+| N4 | Ai dùng Sổ hiểu bài, mẫu số | **Có viết ≥ 1 ý** (có dòng trong file 07) / người hoạt động **từ 17/11** | **27/317 = 8,5%** | (a) Chỉ cần **mở tab sổ** (`so_hieu_bai_opened`), cùng mẫu số · (b) Có viết ≥ 1 ý, mẫu số **595 người hoạt động từ 07/10** · (c) Có viết ≥ 1 ý, mẫu số **2.089 tài khoản** | (a) 115/317 = 36,3% · (b) 27/595 = 4,5% · (c) 27/2.089 = 1,3% | **Tử số:** 88/115 người mở sổ không viết ý nào, nên "mở sổ" thổi phồng số dùng gấp hơn 4 lần. Core action của sổ là tự viết lại ý (Chặng 1). **Mẫu số:** sổ ra mắt 17/11, người chỉ hoạt động trước đó chưa từng có cơ hội dùng, nên chia cho 595 hay 2.089 là phạt sổ vì những người không thể dùng nó. Số phụ: 17/317 = 5,4% viết lại sau góp ý (`so_lan_nho_nhan_xet ≥ 2`). |
 | N5 | Thế nào là quay lại | | | | | |
 
 ## Kiểm tay 10 cặp người × video (Bước 4)
 Khớp … / 10. Những trường hợp lệch và vì sao:
 
 ## Đối chiếu với AI (Bước 4)
+
+**Cách hỏi:** đưa cho AI (công cụ: _điền tên, ví dụ Gemini hay ChatGPT, có tắt dùng dữ liệu để huấn luyện_) hai file `03_videos.csv`, `04_video_events.csv` (câu 1) và `01_learners.csv`, `05_tutor_chat.csv` (câu 2), cùng `docs/data-dictionary.md`. Hỏi **nguyên văn** câu của đề, không gợi ý luật, để xem AI tự chọn ở các ngã rẽ ra sao.
+
 **Câu hỏi 1:** "Bao nhiêu % người học xem hết video?"
 - Câu trả lời của AI (dán nguyên):
-- Số của chúng tôi:
-- Khác ở đâu, vì sao, bên nào đúng hơn theo tiêu chí nào:
+
+  > **Tỷ lệ người học xem hết ít nhất một video: 36,03%** (214 / 594 người học đã mở video). 380 người học chưa có sự kiện hoàn thành video.
+  >
+  > **Cách tính:** sử dụng sự kiện `video_ended` trong file `04_video_events.csv`. Mẫu số: 594 người học có ít nhất một sự kiện `video_opened`. Tử số: 214 người học có ít nhất một sự kiện `video_ended`. 214/594 × 100 = 36,03%.
+  >
+  > **Số liệu bổ sung:** Người học đã mở video 594 · Người học xem hết ít nhất một video 214 · Tổng lượt mở video (video-người học duy nhất) 5.063 · Lượt xem có sự kiện kết thúc 2.001 · Tỷ lệ lượt xem kết thúc 39,52%.
+  >
+  > **Lưu ý:** 36,03% là tỷ lệ người học hoàn thành ít nhất một video, không phải tỷ lệ hoàn thành tất cả video. Sự kiện `video_ended` ghi nhận trình phát chạy tới giây cuối, theo định nghĩa trong data-dictionary.md.
+  >
+  > **Insight:** Chỉ khoảng 36% người học từng mở video có ghi nhận ít nhất một lần xem tới cuối. Đây là dấu hiệu đáng chú ý để tiếp tục điều tra hành vi bỏ dở video.
+
+- **Số của chúng tôi:**
+  - Theo người: **209/590 = 35,4%** người có mở video (có độ dài) xem thật ≥ 1 video (từ 07/10, đã lọc tài khoản). Chia cho 595 người hoạt động thì ra 35,1%.
+  - Theo cặp người × video: **2.096/4.950 = 42,3%**.
+  - Luật: cộng `cac_doan_da_xem`, đoạn trùng tính một lần, ≥ 80% `do_dai_giay`. Linh và Tấn tính độc lập bằng hai đoạn code khác nhau, ra cùng số.
+- **Khác ở đâu, vì sao, bên nào đúng hơn:**
+  - **Số người gần trùng (36,03% so với 35,4%), nhưng trùng do may: hai sai số triệt tiêu nhau.** AI dùng `video_ended`, nên (1) **tính dư** các cặp tua tới cuối: 90 cặp có `video_ended` mà phủ < 80%, 63 cặp trong đó phủ < 50%; (2) **tính thiếu** 205 cặp đã phủ ≥ 80% nhưng không có `video_ended`, ví dụ người xem gần hết rồi đóng tab. Hai lỗi ngược chiều nên số người tình cờ gần nhau. Theo cặp người × video thì lệch rõ hơn: AI 2.001/5.063 = 39,5%, nhóm 42,3%.
+  - **Không lọc tài khoản:** 594 người gồm cả `dev` và `labcoach-k3` (nhóm còn 590 sau lọc). Không nói đã cắt khoảng thời gian nào.
+  - **Gọi sai tên đơn vị:** bảng ghi "Tổng lượt mở video" nhưng con số 5.063 là cặp người × video duy nhất. Số lượt mở thật là 9.706 (sau lọc), và theo lượt mở thì tỷ lệ chỉ 23,0%.
+  - **Insight của AI sai hướng:** "bỏ dở video" ngầm nói người học xem rồi bỏ giữa chừng. Nhưng 40,5% cặp người × video **không phát giây nào** (mở rồi đi), chỉ 17,2% là xem dở. Vấn đề chính là mở mà không xem, không phải bỏ dở.
+  - **Bên nào đúng hơn:** số của nhóm. Tiêu chí: luật đo **phần video thật sự đã phát**, không đo trình phát có chạm giây cuối hay không. Câu hỏi của sếp là "người học có học không", nên tua tới cuối không được tính là xem. AI ra một con số, nêu được lưu ý về đơn vị (ít nhất một video, không phải tất cả) nhưng **không thấy ngã rẽ "xem hết" nào**: không nói `video_ended` có thể sinh ra do tua.
 
 **Câu hỏi 2:** "Bao nhiêu % người học dùng trợ giảng AI?"
 - Câu trả lời của AI:
-- Số của chúng tôi:
-- Khác ở đâu, vì sao:
+
+  > **Có 14,14% người học đã sử dụng trợ giảng AI.** Tổng số tài khoản người học 2.115 · Số người học có tương tác với AI 299 · Số người chưa ghi nhận tương tác 1.816 · Tỷ lệ sử dụng 14,14%.
+  >
+  > **Cách tính:** đếm số `ma_hv` duy nhất trong `05_tutor_chat.csv`: 299 người. Đếm tổng số `ma_hv` duy nhất trong `01_learners.csv`: 2.115 người. 299/2115 × 100 = 14,14%.
+  >
+  > **Lưu ý:** Một người được tính là đã sử dụng nếu có ít nhất một tin nhắn trong file `05_tutor_chat.csv` (hỏi AI, trả lời bạn học AI hoặc gọi AI bằng @mention).
+  >
+  > **Kết luận:** Trong 2.115 tài khoản, khoảng 14/100 người học có tương tác chủ động với trợ giảng AI trong giai đoạn dữ liệu được ghi nhận.
+
+- **Số của chúng tôi:**
+  - **Có ≥ 1 tin tự viết: 178/595 = 29,9%** người hoạt động từ 07/10.
+  - Tính cả tin bấm nút: 208/595 = 35,0%. Tính trên toàn bộ data (không cắt 07/10): 43,5% (Linh, N2).
+  - Mẫu số là người hoạt động, không phải 2.089 tài khoản (đa số chưa từng đăng nhập).
+- **Khác ở đâu, vì sao:**
+  - **Mẫu số sai nhóm người (lý do chính của chênh 14,1% so với 29,9%).** AI chia cho 2.115 tài khoản, mà phần lớn tài khoản được tạo hàng loạt khi nhập danh sách lớp và chưa từng hoạt động (chỉ 595 người hoạt động từ 07/10). Tử số là người có chat, mẫu số gồm cả người chưa từng mở app, nên tử số và mẫu số không cùng nhóm người.
+  - **Tử số và mẫu số không cùng khoảng thời gian:** tử số lấy chat từ 16/09, còn các file khác ghi từ ngày khác. Nhóm cắt chung từ 07/10.
+  - **Không lọc tài khoản:** tính cả `dev` và `labcoach-k3`. Hai tài khoản `dev` có 81 và 53 tin thử hệ thống.
+  - **Không tách tin bấm nút, nhưng lại kết luận "tương tác chủ động":** 526/1.656 tin (32%) là câu app tự điền khi bấm nút. 30 người (208 trừ 178) chỉ có tin bấm nút, không tự viết câu nào, mà AI vẫn gọi là chủ động. Kết luận này mâu thuẫn với chính cách AI tính.
+  - **Bên nào đúng hơn:** số của nhóm (29,9%), theo tiêu chí tử số và mẫu số cùng nhóm người (người hoạt động), cùng khoảng thời gian, và đúng với nghĩa "dùng" (người học tự viết). AI chỉ ra một con số, **không nêu ngã rẽ nào**.
+
+**Kết luận đối chiếu:** ở cả hai câu, AI chọn cách tính dễ nhất (sự kiện có sẵn, đếm mã duy nhất, chia cho toàn bộ tài khoản) mà không nói còn cách khác. Câu 1 ra số gần đúng nhờ may; câu 2 lệch hơn 2 lần. Đây là lý do nhóm viết luật bằng chữ trước rồi mới cho AI chạy.
+
+**5 điểm soát câu trả lời của AI** (đây là các ngã rẽ AI hay bỏ qua):
+1. **Có lọc tài khoản `dev`, `labcoach-k3` không?** Nếu không, số tin chat dư 73 tin.
+2. **"Xem hết" dùng `video_ended` hay cộng đoạn?** Dùng `video_ended` sẽ tính cả 90 cặp tua tới cuối mà phủ < 80% (Linh, N3).
+3. **Đơn vị là lượt mở, cặp người × video, hay người?** Theo lượt mở ra 23,0%, theo cặp 42,3%, theo người 35,4%: cùng câu hỏi, ba con số.
+4. **Có tách tin do bấm nút không?** 526/1.656 tin (32%) là câu tự điền.
+5. **Mẫu số là gì, khoảng thời gian nào?** Chia cho 2.089 tài khoản hay 595 người hoạt động, cắt từ 07/10 hay lấy cả data từ 16/09.
+
+Tiêu chí "đúng hơn": con số trả lời được câu hỏi của sếp (người học có thật sự học không), có mẫu số nói rõ, và tử số, mẫu số cùng nhóm người, cùng khoảng thời gian. Nếu AI ra số giống nhóm mà không nêu được ngã rẽ nào, vẫn ghi là AI chỉ ra một con số, không tự bảo vệ được.
 
 ## Dashboard (Bước 5)
 
