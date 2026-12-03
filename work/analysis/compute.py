@@ -51,7 +51,7 @@ for name, pop in (('khong loc', ALL), ('loc dev+labcoach', CLEAN),
     print(name, '| tai khoan', len(pop), '| hoat dong', pct(len(a), len(pop)),
           '| dung chat', pct(len({r['ma_hv'] for r in T if r['ma_hv'] in a and r['thoi_diem_vn'] >= START}), len(a)),
           '| tin chat', sum(r['ma_hv'] in pop and r['thoi_diem_vn'] >= START for r in T),
-          '| cap xem het>=90%', pct(sum(p['cov'] >= .9 for p in k), len(k)))
+          '| cap xem het>=80%', pct(sum(p['cov'] >= .8 for p in k), len(k)))
 
 print('== N2 ai la nguoi hoat dong')
 for name, st_, ai in (('tu 07/10, hanh dong cua nguoi hoc (CHON)', START, False), ('toan bo data', '', False),
@@ -70,15 +70,15 @@ P = pairs(CLEAN, START); K = {k: p for k, p in P.items() if p['cov'] is not None
 print('cap nguoi x video', len(P), '| co do dai', len(K))
 viewers = {m for m, v in K}
 for name, f in (('su kien video_ended', lambda p: p['ended'] > 0), ('phu >=70%', lambda p: p['cov'] >= .7),
-                ('phu >=80%', lambda p: p['cov'] >= .8), ('phu >=90% (CHON)', lambda p: p['cov'] >= .9),
-                ('phu >=95%', lambda p: p['cov'] >= .95), ('cong ca doan xem lai >=90%', lambda p: p['raw'] >= .9)):
+                ('phu >=80% (CHON)', lambda p: p['cov'] >= .8), ('phu >=90%', lambda p: p['cov'] >= .9),
+                ('phu >=95%', lambda p: p['cov'] >= .95), ('cong ca doan xem lai >=80%', lambda p: p['raw'] >= .8)):
     ok = [k for k, p in K.items() if f(p)]
     print(f'{name:28} cap {pct(len(ok), len(K))} | nguoi co >=1 video {pct(len({m for m, v in ok}), len(viewers))}')
 op = sum(p['opened'] for p in P.values()); en = sum(p['ended'] for p in P.values())
 print('theo luot mo: ended/opened', pct(en, op))
 ended = [p for p in K.values() if p['ended']]
-print('co ended nhung phu <90%:', pct(sum(p['cov'] < .9 for p in ended), len(ended)), '| phu <50%:', sum(p['cov'] < .5 for p in ended))
-print('phu >=90% nhung khong co ended:', sum(p['cov'] >= .9 and not p['ended'] for p in K.values()))
+print('co ended nhung phu <80%:', pct(sum(p['cov'] < .8 for p in ended), len(ended)), '| phu <50%:', sum(p['cov'] < .5 for p in ended))
+print('phu >=80% nhung khong co ended:', sum(p['cov'] >= .8 and not p['ended'] for p in K.values()))
 print('cap co tong doan phat > 100% do dai:', sum(p['raw'] > 1.001 for p in K.values()))
 
 print('== N5 quay lai (nguoi hoat dong tu 07/10)')

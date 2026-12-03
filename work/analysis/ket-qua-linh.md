@@ -11,7 +11,7 @@ Mặc định: bỏ nhóm `dev`, `labcoach-k3`; khoảng 07/10–30/11.
 | Có hoạt động | 598 (28,3%) | **595 (28,5%)** | 588 (28,9%) |
 | Dùng trợ giảng / người hoạt động | 210/598 (35,1%) | **208/595 (35,0%)** | 205/588 (34,9%) |
 | Tin chat | 1.729 | **1.656** | 1.636 |
-| Cặp người × video xem hết | 40,6% | **41,1%** | 41,2% |
+| Cặp người × video xem hết | 41,9% | **42,3%** | 42,5% |
 
 - `dev` (5 tài khoản): nhóm nội bộ. Hai tài khoản có 81 và 53 tin, có câu kiểu thử hệ thống.
 - `labcoach-k3` (21 tài khoản): người hỗ trợ.
@@ -35,14 +35,14 @@ Vì sao: từ 07/10 các file 02, 04, 05, 06 đều đã ghi. File 06 là AI nó
 |---|---|---|
 | Có `video_ended` | 40,0% | 35,9% |
 | Phủ ≥70% | 43,3% | 37,8% |
-| Phủ ≥80% | 42,3% | 35,4% |
-| **Phủ ≥90%, đoạn trùng tính một lần (chọn)** | **41,1%** | **33,4%** |
+| **Phủ ≥80%, đoạn trùng tính một lần (chọn)** | **42,3%** | **35,4%** |
+| Phủ ≥90% | 41,1% | 33,4% |
 | Phủ ≥95% | 39,5% | 32,5% |
-| Cộng cả đoạn xem lại ≥90% | 42,2% | 34,4% |
+| Cộng cả đoạn xem lại ≥80% | 43,3% | 36,8% |
 
 - Tính theo lượt mở: `video_ended` / `video_opened` = 2.229/9.706 = 23,0%.
-- 100 cặp có `video_ended` nhưng phủ <90%, trong đó 63 cặp phủ <50%. Khả năng là tua tới cuối.
-- 152 cặp phủ ≥90% nhưng không có `video_ended`.
+- 90 cặp có `video_ended` nhưng phủ <80%, trong đó 63 cặp phủ <50%. Khả năng là tua tới cuối.
+- 205 cặp phủ ≥80% nhưng không có `video_ended`.
 - 947 cặp có tổng đoạn phát vượt 100% độ dài, nên phải gộp đoạn trùng.
 - 31 cặp thuộc video thiếu độ dài bị loại.
 
@@ -69,7 +69,7 @@ Kết luận đề xuất: nhu cầu đi theo đợt phát bài của khoá. Đo
 
 ## Kiểm tay 10 cặp (chọn ngẫu nhiên, seed 20): khớp 10/10
 
-| Mã | Video | Dấu vết | Kết luận đọc tay | Luật ≥90% |
+| Mã | Video | Dấu vết | Kết luận đọc tay | Luật ≥80% |
 |---|---|---|---|---|
 | HV372AC3 | d08-r1-v02 | 0–128,4 và 128,4–182,4, có ended | hết | hết |
 | HV6008F9 | d06-r1-v01 | mở 3 lần, không có đoạn phát | chưa | chưa |
