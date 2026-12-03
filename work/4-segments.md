@@ -35,7 +35,7 @@ Số là trung vị mỗi người, trừ cột có %. Ô in nghiêng là chỉ 
 
 ## Chân dung 4 pro user (mỗi người đọc 2)
 
-Chọn 4 người khác kiểu nhau trong 72 pro (`pro_users.csv`): HV2F457E (tự viết nhiều tin nhất), HVFE6ABE (dùng đủ ba tính năng nhiều nhất), HV2CCF09 (trả lời bạn học AI nhiều nhất), HVE1F2C5 (12 ngày hoạt động, trả lời bạn học AI 12 lần). Nhãn A của 2 người phần Tấn do Claude Code gắn theo bộ nhãn A (cho phép theo đề, "tay hoặc model"), Tấn soát lại.
+Chọn 4 người khác kiểu nhau trong 72 pro (`pro_users.csv`): HV2F457E (tự viết nhiều tin nhất), HVFE6ABE (dùng đủ ba tính năng nhiều nhất), HV2CCF09 (trả lời bạn học AI nhiều nhất), HVE1F2C5 (12 ngày hoạt động, trả lời bạn học AI 12 lần). Nhãn A từng tin của cả 4 người: `work/3-labeling/pro-labels.csv` (172 tin, chỉ mã tin và nhãn). Nhãn do Claude Code gắn theo bộ nhãn A (cho phép theo đề, "tay hoặc model"), Linh đã soát nhãn của 2 người phần Linh. Cột `nhan_B` chỉ có cho 2 người phần Linh.
 
 | Mã | Học lúc nào, bao lâu một lần | Hỏi gì, ở đâu | Nhãn A của các tin (bao nhiêu tin mỗi mức) | Sâu thật hay chỉ nhắn nhiều | Dùng AI để hiểu hay để lấy đáp án | Chấm 5 câu trả lời của AI | Người đọc |
 |---|---|---|---|---|---|---|---|
@@ -46,15 +46,15 @@ Chọn 4 người khác kiểu nhau trong 72 pro (`pro_users.csv`): HV2F457E (t�
 
 ## So với số đông
 
-- **Pro nói chuyện với bạn học AI, số đông thì không:** 45,8% pro có trả lời bạn học AI, nhóm học đều 7,1%, ghé qua 2,4%. Ở 2 pro đã đọc, **5/8 tin nêu ý có lý do** là khi trả lời Ducky, Naveen, Cụt (T00995, T00997, T00902, T00903, T00972), dù tin trả lời bạn học AI chỉ chiếm 6/100 tin của hai người. Trong mẫu 300 tin của cả lớp, chỉ 43/300 (14,3%) tin là `hoi_sau` hoặc `neu_y_rieng`.
+- **Pro nói chuyện với bạn học AI, số đông thì không:** 45,8% pro có trả lời bạn học AI, nhóm học đều 7,1%, ghé qua 2,4%. Ở cả 4 pro đã đọc, **19/26 tin nêu ý có lý do (73%)** là khi trả lời Ducky, Naveen, Cụt (T00995 của HV2F457E, T00902 của HVFE6ABE, T00994 của HV2CCF09), dù tin trả lời chỉ chiếm 48/172 tin (28%) của bốn người. Pattern này thấy ở cả 4 người, rõ nhất ở HV2CCF09 (12/12 tin nêu ý là trả lời). Trong mẫu 300 tin của cả lớp, chỉ 43/300 (14,3%) tin là `hoi_sau` hoặc `neu_y_rieng`.
 - **Số đông hỏi AI bằng nút:** nhóm học đều có 75% tin là câu tự điền. Họ có thắc mắc, nhưng dừng ở mức "giải thích giúp đoạn này".
 - **Điều dạy được qua thiết kế:** bạn học AI hỏi ngược là chỗ người học tự nêu ý. Nếu số đông chỉ bấm nút, có thể để bạn học AI hỏi ngược ngay sau khi họ bấm nút, thay vì chờ mốc video.
 
 ## Insight (mỗi insight có ít nhất 2 mã tin từ 2 người khác nhau)
 1. **"Pro" theo số đếm chưa chắc là học sâu: hai người cùng nhắn khoảng 50 tin, một người sâu gấp 3 lần người kia.** HVFE6ABE có 22% tin đào sâu hoặc nêu ý (T01491, T01681), HV2F457E chỉ 8%, còn 43% tin là cọc lốc hoặc ngoài bài, hỏi lặp nguyên câu (T01382, T01383, T01384) và dò hệ thống (T01381). Nếu chỉ đếm tin tự viết, HV2F457E còn đứng trên HVFE6ABE (48 so với 23 tin). Muốn đo độ sâu phải dùng nhãn A, không dùng số tin.
-2. **Trợ giảng trả lời sai ý khi người học hỏi lúc đang làm bài.** Ở cả hai người, khi `dang_lam_bai = da_lam`, câu hỏi tự do bị AI hiểu thành câu hỏi về đáp án: "MCP là gì" được đáp "bạn chọn B là đúng" (T00991, HV2F457E), "confusion matrix tính thế nào" được đáp bằng đáp án câu kiểm tra (T01707, HVFE6ABE). Thêm lỗi gắn nhầm "ngoài bài giảng" cho nội dung có trong khoá (T01337) và từ chối nhầm (T00834). Đây là lỗi **sản phẩm**, không phải lỗi người học.
+2. **Trợ giảng trả lời sai ý khi người học hỏi lúc đang làm bài.** Ở **3 trong 4 người**, khi `dang_lam_bai = da_lam`, câu hỏi tự do bị AI hiểu thành câu hỏi về đáp án: "MCP là gì" được đáp "bạn chọn B là đúng" (T00991, HV2F457E), "confusion matrix tính thế nào" được đáp bằng đáp án câu kiểm tra (T01707, HVFE6ABE), "cho ví dụ cụ thể về lọc kết quả công cụ" được đáp "Bạn chọn A là đúng rồi" (T01725, HVE1F2C5, lặp lại ở T01728). Thêm lỗi gắn nhầm "ngoài bài giảng" cho nội dung có trong khoá (T01337) và từ chối nhầm (T00834). Đây là lỗi **sản phẩm**, không phải lỗi người học.
 
-**Đề xuất cho sản phẩm:** đầu tư AI theo hướng **hỏi ngược**, không chỉ trả lời thêm. Ở 2 pro đã đọc, 5/8 tin nêu ý có lý do là trả lời bạn học AI (T00995, T00902). Thử A/B: sau mỗi lần người học bấm nút "giải thích đoạn này", để Ducky hoặc Naveen hỏi ngược một câu. Đo bằng tỷ lệ tin `hoi_sau` + `neu_y_rieng` (nhãn A) và tỷ lệ xem thật video. Song song, sửa lỗi ngữ cảnh ở insight 2 (khi đang làm bài, trả lời đúng câu được hỏi).
+**Đề xuất cho sản phẩm:** đầu tư AI theo hướng **hỏi ngược**, không chỉ trả lời thêm. Ở 4 pro đã đọc, 19/26 tin nêu ý có lý do là trả lời bạn học AI (T00995, T00902, T00994), dù loại tin này chỉ chiếm 28% tin của họ. Thử A/B: sau mỗi lần người học bấm nút "giải thích đoạn này", để Ducky hoặc Naveen hỏi ngược một câu. Đo bằng tỷ lệ tin `hoi_sau` + `neu_y_rieng` (nhãn A) và tỷ lệ xem thật video. Song song, sửa lỗi ngữ cảnh ở insight 2 (khi đang làm bài, trả lời đúng câu được hỏi).
 
 **Sự kiện còn thiếu:** **kết quả câu hỏi giữa video** (người học trả lời câu nào, đúng hay sai, lần thứ mấy). Hiện log chỉ thấy gián tiếp qua nút "Vì sao mình chọn sai câu này?". Đây là dấu vết gần nhất với "hiểu bài", và là thứ duy nhất cho biết hỏi AI có giúp trả lời đúng câu sau không.
 
@@ -70,6 +70,6 @@ Chọn 4 người khác kiểu nhau trong 72 pro (`pro_users.csv`): HV2F457E (t�
 | **35,4%** người mở video xem thật ít nhất một video (209 người); 40,5% cặp người × video không phát giây nào | Phần đã phát ≥ 80% độ dài, đoạn trùng tính một lần (không dùng `video_ended`) | 590 người hoạt động có mở video có độ dài; 4.950 cặp người × video |
 | **14,3%** tin gửi AI là đào sâu hoặc nêu ý riêng (43 tin); 32% là câu tự điền khi bấm nút | Nhãn A `hoi_sau` + `neu_y_rieng`, model (Claude Sonnet 5.5, prompt v2) gắn; model khớp nhãn tay 26/30 | Mẫu ngẫu nhiên 300 tin từ 07/10, đã lọc tài khoản |
 
-**Một đề xuất cho đội sản phẩm:** chạy A/B "bạn học AI hỏi ngược ngay sau khi người học bấm nút giải thích", đo tỷ lệ tin đào sâu/nêu ý và tỷ lệ xem thật. Ở 2 pro đã đọc, 5/8 tin nêu ý có lý do là trả lời bạn học AI, dù loại tin này chỉ chiếm 6% tin của họ.
+**Một đề xuất cho đội sản phẩm:** chạy A/B "bạn học AI hỏi ngược ngay sau khi người học bấm nút giải thích", đo tỷ lệ tin đào sâu/nêu ý và tỷ lệ xem thật. Ở 4 pro đã đọc, 19/26 tin nêu ý có lý do (73%) là trả lời bạn học AI, dù loại tin này chỉ chiếm 28% tin của họ.
 
 **Một điều tracking còn thiếu:** kết quả trả lời câu hỏi giữa video (đúng hay sai, lần thứ mấy), cùng lịch buổi lớp. Không có hai thứ này, không phân biệt được "học trước lớp" với "mở trong giờ lớp", và không đo được người học có hiểu bài hơn sau khi hỏi AI.

@@ -148,7 +148,7 @@ Tiêu chí "đúng hơn": con số trả lời được câu hỏi của sếp (
 | Người xem thật ≥ 1 video | **35,4%** | Phần đã phát (đoạn trùng tính 1 lần) ≥ 80% `do_dai_giay` | 209/590 người hoạt động có mở video có độ dài | Outcome |
 | Dùng trợ giảng AI (tự viết) | **29,9%** | Có ≥ 1 tin không phải câu tự điền khi bấm nút. Kèm số tính cả tin bấm nút: 35,0% | 178/595 người hoạt động | Output |
 | Viết trong Sổ hiểu bài | **8,5%** | Có ≥ 1 ý trong file 07. Kèm số chỉ mở sổ: 36,3% | 27/317 người hoạt động từ 17/11 | Outcome |
-| Quay lại | **67,6%** | Có hoạt động ≥ 2 ngày khác nhau. Kèm số ≥ 2 phiên: 55,5%. Retention theo cohort activation: đang tính (Linh) | 402/595 người hoạt động | Output |
+| Quay lại tuần sau activation | **38,3%** | Tuần 1 sau tuần activation, có video xem thật, tin tự viết hoặc ý trong sổ. Kèm: tuần 2 là 21,2% (31/146); nếu chỉ cần ≥ 2 ngày có hoạt động thì 67,6% (402/595) | 70/183 người đã activation và đủ thời gian quan sát tuần 1 | Outcome |
 | Canh chừng: độ trễ AI | **2,4 s** trung vị, p90 4,7 s | `do_tre_ms` của tin trả lời. Kèm: xem thật mà tua qua câu hỏi 3/2.096 = 0,1% | 1.656 tin từ 07/10 | Canh chừng |
 
 ### B. Theo tính năng
@@ -167,4 +167,4 @@ Xem `4-segments.md`: 4 nhóm theo số đếm hành vi. Pro 72 (12,1%), học đ
 | 2 | **Vấn đề của video là mở rồi không xem, không phải xem dở.** 40,5% cặp người × video không phát giây nào (2.005/4.950), chỉ 17,2% xem dở (849). Ai đã qua mốc 1% thì 71% xem tới mốc 99% (1.979/2.777). | Người học mở video để xem bài gồm gì, hoặc mở trong giờ lớp theo yêu cầu (phiên dồn vào thứ Hai 9h, Chặng 1), rồi chuyển đi. | Kiểm giả thuyết 3: các cặp "không phát giây nào" có dồn vào khung giờ lớp không. Nếu có, đo "chuẩn bị trước lớp" phải tách khỏi "mở trong lớp". |
 | 3 | **Sổ hiểu bài có người ghé, ít người viết.** 115/317 người mở sổ nhưng chỉ 27 viết ≥ 1 ý; 88 người mở rồi đi. Ngày 27/11 riêng có 45 người mở, gấp 4 lần ngày thường. | Bước đầu tiên (tự viết lại một ý) khó hơn mở tab nhiều. Đỉnh 27/11 nhiều khả năng do lớp được giao dùng sổ, không phải thói quen tự phát. | Kiểm 27/11: những người mở hôm đó thuộc nhóm lớp nào, có quay lại sổ sau đó không. Thử gợi ý câu mở đầu để giảm rào cản viết ý đầu tiên. |
 
-Giả thuyết ở Bước 1 được kiểm: **GT1 đúng chiều nhưng chưa chứng minh nhân quả** (insight 1). **GT2** (dùng sổ thì quay lại nhiều hơn): chưa đủ data, mới có 27 người viết và 2 tuần sau ra mắt; chờ retention cohort của Linh. **GT3** (học trong giờ lớp): có dấu hiệu từ Chặng 1, cần kiểm như insight 2.
+Giả thuyết ở Bước 1 được kiểm: **GT1 đúng chiều nhưng chưa chứng minh nhân quả** (insight 1). **GT2** (dùng sổ thì quay lại nhiều hơn): chưa đủ data, mới có 27 người viết và 2 tuần sau ra mắt; cohort tuần 16/11 chỉ có 37 người và mới đo được tuần 1, quá ít để tách theo có hay không dùng sổ. **GT3** (học trong giờ lớp): có dấu hiệu từ Chặng 1, cần kiểm như insight 2.
