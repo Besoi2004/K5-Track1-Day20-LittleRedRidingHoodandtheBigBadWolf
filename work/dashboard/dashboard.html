@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preclass · Dashboard đo lường (Lab ngày 20)</title>
+<style>
+.viz-root{color-scheme:light;--surface-0:#f6f6f4;--surface-1:#ffffff;--border:#e3e3df;--grid:#ececea;
+  --text-primary:#191919;--text-secondary:#666666;--seq-lo:#e8f1fc;--seq-hi:#0f4c9a;
+  --series-1:#257de0;--series-2:#f47230;--series-3:#00b894;--muted:#c9c9c4;}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])) .viz-root{color-scheme:dark;--surface-0:#111;--surface-1:#191919;--border:#2e2e2e;--grid:#262626;
+  --text-primary:#efefef;--text-secondary:#9c9c9c;--seq-lo:#1b2a3d;--seq-hi:#7fb6f5;--series-1:#338ced;--series-2:#e76624;--series-3:#00a888;--muted:#444;}}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.viz-root{background:var(--surface-0);color:var(--text-primary);padding:28px 32px 40px;max-width:1280px;margin:0 auto}
+h1{font-size:22px;margin:0 0 4px}
+.sub{color:var(--text-secondary);margin:0 0 22px;font-size:13px}
+h2{font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:var(--text-secondary);margin:30px 0 12px;font-weight:600}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.card,.panel{background:var(--surface-1);border:1px solid var(--border);border-radius:10px;padding:16px 18px}
+.tag{display:inline-block;font-size:11px;font-weight:600;padding:1px 7px;border-radius:99px;border:1px solid var(--border);color:var(--text-secondary);margin-bottom:6px}
+.tag.out{border-color:var(--text-primary);color:var(--text-primary)}
+.kpi-label{font-size:13px;font-weight:600}
+.kpi{font-size:34px;font-weight:700;letter-spacing:-.02em;margin:2px 0;font-variant-numeric:tabular-nums}
+.kpi small{font-size:14px;font-weight:500;color:var(--text-secondary);margin-left:6px}
+.def,.cmp{font-size:12px;color:var(--text-secondary);margin:4px 0 0}
+.cmp b{color:var(--text-primary);font-weight:600}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.panel h3{font-size:14px;margin:0 0 2px}
+.q{font-size:12px;color:var(--text-secondary);margin:0 0 10px}
+.note{font-size:12px;color:var(--text-secondary);margin:8px 0 0}
+svg{display:block;width:100%;height:auto;overflow:visible}
+svg text{fill:var(--text-secondary);font-size:11px}
+svg .lbl{fill:var(--text-primary);font-weight:600}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--text-secondary);margin:0 0 6px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.placeholder{border:1px dashed var(--border);border-radius:10px;padding:22px;color:var(--text-secondary);text-align:center}
+.foot{font-size:11px;color:var(--text-secondary);margin-top:22px}
+</style>
+</head>
+<body>
+<div class="viz-root">
+<h1>Preclass có giúp người học chuẩn bị bài trước buổi lớp không?</h1>
+<p class="sub">Đã lọc tài khoản <code>dev</code>, <code>labcoach-k3</code> · Người hoạt động = có hành động của chính người học từ 07/10 đến 30/11/2026: <b>595 / 2.089 tài khoản</b> · Nhóm LittleRedRidingHood &amp; BigBadWolf (Linh, Tấn)</p>
+
+<h2>A · Tổng quan</h2>
+<div class="cards">
+  <div class="card"><span class="tag out">North Star · outcome</span>
+    <div class="kpi-label">Ngày học được chuẩn bị</div>
+    <div class="kpi">173<small>ngày học · 105 người</small></div>
+    <p class="def">Cặp người × ngày học có ≥ 1 video xem thật <b>và</b> ≥ 1 tin tự viết cho AI hoặc 1 ý trong sổ, cùng ngày học. 105/595 người = 17,6%.</p>
+    <svg id="ns" viewBox="0 0 300 70" role="img" aria-label="North Star theo tuần"></svg>
+  </div>
+  <div class="card"><span class="tag out">Outcome</span>
+    <div class="kpi-label">Người xem thật ≥ 1 video</div>
+    <div class="kpi">35,4%<small>209 / 590</small></div>
+    <p class="def">Phần đã phát (đoạn trùng tính 1 lần) ≥ 80% độ dài. Mẫu số: người hoạt động có mở video có độ dài.</p>
+    <p class="cmp">Theo cặp người × video: <b>42,3%</b> (2.096/4.950). Nếu đếm <code>video_ended</code>: 35,9%.</p>
+  </div>
+  <div class="card"><span class="tag">Output</span>
+    <div class="kpi-label">Dùng trợ giảng AI (tự viết)</div>
+    <div class="kpi">29,9%<small>178 / 595</small></div>
+    <p class="def">Có ≥ 1 tin tự viết, không tính câu app tự điền khi bấm nút. Mẫu số: người hoạt động.</p>
+    <p class="cmp">Tính cả tin bấm nút: <b>35,0%</b> (208/595). 32% số tin là câu tự điền.</p>
+  </div>
+  <div class="card"><span class="tag out">Outcome</span>
+    <div class="kpi-label">Viết trong Sổ hiểu bài</div>
+    <div class="kpi">8,5%<small>27 / 317</small></div>
+    <p class="def">Có viết ≥ 1 ý. Mẫu số: người hoạt động từ 17/11 (ngày sổ ra mắt).</p>
+    <p class="cmp">Chỉ mở tab sổ: <b>36,3%</b> (115/317). 88 người mở mà không viết.</p>
+  </div>
+  <div class="card"><span class="tag">Output</span>
+    <div class="kpi-label">Quay lại</div>
+    <div class="kpi">67,6%<small>402 / 595</small></div>
+    <p class="def">Có hoạt động ≥ 2 ngày khác nhau. Mẫu số: người hoạt động.</p>
+    <p class="cmp">Đếm ≥ 2 phiên: <b>55,5%</b>. Tuần 46→47: 44,3%, tuần 47→48: 59,8%. <i>Retention theo cohort activation: đang tính.</i></p>
+  </div>
+  <div class="card"><span class="tag">Canh chừng</span>
+    <div class="kpi-label">Độ trễ trả lời của AI</div>
+    <div class="kpi">2,4 s<small>p90: 4,7 s</small></div>
+    <p class="def">Trung vị <code>do_tre_ms</code>, trên 1.656 tin từ 07/10. Canh khi đẩy số người hỏi AI.</p>
+    <p class="cmp">Xem thật mà tua qua câu hỏi: <b>3/2.096 (0,1%)</b>. Cờ <code>tua_qua_cau_hoi</code> chỉ bật 27/5.954 lần tua, quá ít để canh.</p>
+  </div>
+</div>
+
+<h2>B · Theo tính năng</h2>
+<div class="grid2">
+  <div class="panel"><h3>Video · người học bỏ ở đâu?</h3>
+    <p class="q">% cặp người × video đã phát qua từng mốc độ dài (4.950 cặp).</p>
+    <svg id="drop" viewBox="0 0 520 230" role="img" aria-label="Tỷ lệ cặp còn xem theo mốc độ dài"></svg>
+    <p class="note">Rơi gần hết ở <b>giây đầu</b>: 43,9% cặp không phát quá 1% video (40,5% không phát giây nào). Sau đó đường gần phẳng: ai đã bắt đầu xem thì thường xem tới cuối.</p>
+  </div>
+  <div class="panel"><h3>Video · ngày học nào được xem thật?</h3>
+    <p class="q">% người mở ít nhất 1 video của ngày học có xem thật ≥ 1 video.</p>
+    <svg id="day" viewBox="0 0 520 230" role="img" aria-label="Tỷ lệ xem thật theo ngày học"></svg>
+    <p class="note">Ngày 1 có nhiều người mở nhất (492) nhưng chỉ 17,1% xem thật: nhiều người mở thử rồi đi.</p>
+  </div>
+  <div class="panel"><h3>Trợ giảng AI · hỏi ở đoạn nào của bài?</h3>
+    <p class="q">Số tin theo ngày học × phút trong video. Ô càng đậm, càng nhiều tin.</p>
+    <svg id="heat" viewBox="0 0 520 300" role="img" aria-label="Bản đồ nhiệt số tin theo ngày học và phút"></svg>
+    <p class="note">Tin dồn vào 4 phút đầu của các ngày học 1–4: lúc khoá mới bắt đầu. Đỉnh ngày 1 phút thứ 3 (103 tin).</p>
+  </div>
+  <div class="panel"><h3>Sổ hiểu bài · từ ngày ra mắt 17/11, dùng tới đâu?</h3>
+    <p class="q">Phễu trên 317 người hoạt động từ 17/11.</p>
+    <svg id="funnel" viewBox="0 0 520 130" role="img" aria-label="Phễu Sổ hiểu bài"></svg>
+    <div class="legend"><span><i style="background:var(--series-1)"></i>Người mở sổ</span><span><i style="background:var(--series-2)"></i>Được nhận xét</span><span><i style="background:var(--series-3)"></i>Viết lại sau góp ý</span></div>
+    <svg id="nb" viewBox="0 0 520 150" role="img" aria-label="Sổ hiểu bài theo ngày"></svg>
+    <p class="note">Ngày 27/11 vọt lên 45 người mở: một đợt, không phải thói quen. Số người viết lại mỗi ngày chỉ 0–7.</p>
+  </div>
+</div>
+
+<h2>C · Phân nhóm người dùng</h2>
+<div class="placeholder">Điền ở Chặng 4: các nhóm theo mức chủ động và họ khác nhau thế nào ở ba tính năng.</div>
+
+<p class="foot">Nguồn: <code>work/analysis/tables/*.csv</code> (Linh: <code>tables.py</code>; Tấn: <code>north_star.py</code>). Chỉ chứa bảng đã tổng hợp, không có data gốc hay chữ người học. Tuần 30/11 chỉ có 1 ngày.</p>
+</div>
+
+<script>
+const NS=[["12/10",3],["19/10",1],["26/10",0],["02/11",7],["09/11",75],["16/11",50],["23/11",31],["30/11*",6]];
+const DROP=[[0,100],[1,56.1],[10,50.7],[20,48.8],[30,47.8],[40,46.7],[50,45.7],[60,45.0],[70,44.3],[80,43.9],[90,43.1],[99,40.0]];
+const DAY=[[1,17.1,492],[2,27.5,211],[3,33.7,169],[4,26.0,250],[5,28.0,164],[6,42.5,113],[7,32.4,105],[8,39.5,119],[9,43.8,96],[10,28.3,53],[11,35.2,54],[12,13.5,37],[13,26.3,57],[14,31.7,41],[15,14.8,61],[26,14.0,43],[27,20.0,25]];
+const HEAT=`1,0,98|1,1,59|1,2,47|1,3,103|1,4,11|1,5,65|1,6,26|2,0,25|2,1,3|2,2,45|2,3,16|2,4,12|2,5,23|3,0,27|3,1,17|3,2,52|3,3,44|4,0,45|4,1,20|4,2,30|4,3,58|5,0,12|5,1,8|5,2,17|5,3,27|5,4,15|6,0,14|6,1,4|6,2,4|6,3,9|6,4,4|6,5,9|7,0,21|7,1,5|7,2,23|7,3,22|7,4,16|8,0,11|8,1,8|8,2,25|8,3,25|8,4,15|9,0,15|9,1,8|9,2,7|9,3,25|9,4,9|10,0,1|10,1,1|10,2,2|10,3,1|11,0,2|11,2,4|11,3,8|12,0,1|13,0,4|13,1,8|13,3,2|13,4,6|14,0,12|14,1,6|14,2,20|14,3,11|14,4,8|15,0,8|15,1,2|15,2,2|15,3,1|26,0,10|26,1,8|26,2,22|26,4,2|26,8,3|27,1,1`.split('|').map(r=>r.split(',').map(Number));
+const NB=`17,10,1,0|18,11,1,0|19,8,1,1|20,7,1,0|21,4,0,0|22,7,2,1|23,9,1,0|24,5,1,1|25,8,2,2|26,9,5,3|27,45,9,7|28,11,0,0|29,7,1,1|30,7,2,1`.split('|').map(r=>r.split(',').map(Number));
+const FUN=[["Hoạt động từ 17/11",317,"var(--muted)"],["Mở sổ",115,"var(--series-1)"],["Viết ≥ 1 ý",27,"var(--series-2)"],["Viết lại sau góp ý",17,"var(--series-3)"]];
+
+const NSV="http://www.w3.org/2000/svg";
+function el(p,tag,a,txt){const e=document.createElementNS(NSV,tag);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;p.appendChild(e);return e}
+function tip(e,t){el(e,'title',{},t)}
+// rounded top bar anchored to baseline
+function bar(p,x,y,w,h,fill,t){const r=Math.min(4,w/2,h);const d=h<=0?'':`M${x},${y+h}V${y+r}Q${x},${y} ${x+r},${y}H${x+w-r}Q${x+w},${y} ${x+w},${y+r}V${y+h}Z`;const e=el(p,'path',{d,fill});if(t)tip(e,t);return e}
+function hbar(p,x,y,w,h,fill,t){const r=Math.min(4,h/2,w);const e=el(p,'path',{d:`M${x},${y}H${x+w-r}Q${x+w},${y} ${x+w},${y+r}V${y+h-r}Q${x+w},${y+h} ${x+w-r},${y+h}H${x}Z`,fill});if(t)tip(e,t);return e}
+
+// North Star mini bars
+(()=>{const s=document.getElementById('ns');const W=300,H=70,b=52,max=75,bw=26,gap=(W-bw*NS.length)/(NS.length-1);
+ el(s,'line',{x1:0,x2:W,y1:b,y2:b,stroke:'var(--grid)'});
+ NS.forEach(([w,n],i)=>{const x=i*(bw+gap),h=n/max*(b-12);bar(s,x,b-h,bw,h,'var(--series-1)',`Tuần ${w}: ${n} ngày học được chuẩn bị`);
+  el(s,'text',{x:x+bw/2,y:H-4,'text-anchor':'middle'},w);if(n>=31)el(s,'text',{x:x+bw/2,y:b-h-3,'text-anchor':'middle',class:'lbl'},n)});})();
+
+// Drop-off line
+(()=>{const s=document.getElementById('drop');const L=40,R=505,T=10,B=200;const X=v=>L+v/100*(R-L),Y=v=>B-v/100*(B-T);
+ [0,25,50,75,100].forEach(v=>{el(s,'line',{x1:L,x2:R,y1:Y(v),y2:Y(v),stroke:'var(--grid)'});el(s,'text',{x:L-6,y:Y(v)+4,'text-anchor':'end'},v+'%')});
+ [0,20,40,60,80,100].forEach(v=>el(s,'text',{x:X(v),y:B+16,'text-anchor':'middle'},v+'%'));
+ el(s,'text',{x:(L+R)/2,y:B+30,'text-anchor':'middle'},'mốc % độ dài video');
+ el(s,'path',{d:DROP.map((p,i)=>(i?'L':'M')+X(p[0])+','+Y(p[1])).join(''),fill:'none',stroke:'var(--series-1)','stroke-width':2,'stroke-linejoin':'round'});
+ DROP.forEach(([m,v])=>{const c=el(s,'circle',{cx:X(m),cy:Y(v),r:4,fill:'var(--series-1)',stroke:'var(--surface-1)','stroke-width':2});tip(c,`Mốc ${m}%: ${v}% cặp còn phát qua`)});
+ el(s,'text',{x:X(1)+8,y:Y(56.1)-8,class:'lbl'},'56,1% qua mốc 1%');el(s,'text',{x:X(99),y:Y(40)+18,'text-anchor':'end',class:'lbl'},'40,0% tới mốc 99%');})();
+
+// Day bars
+(()=>{const s=document.getElementById('day');const L=40,R=510,T=10,B=200,n=DAY.length,bw=(R-L)/n-4;const Y=v=>B-v/50*(B-T);
+ [0,10,20,30,40,50].forEach(v=>{el(s,'line',{x1:L,x2:R,y1:Y(v),y2:Y(v),stroke:'var(--grid)'});el(s,'text',{x:L-6,y:Y(v)+4,'text-anchor':'end'},v+'%')});
+ DAY.forEach(([d,p,o],i)=>{const x=L+i*(bw+4)+2;bar(s,x,Y(p),bw,B-Y(p),'var(--series-1)',`Ngày học ${d}: ${p}% (${o} người mở)`);el(s,'text',{x:x+bw/2,y:B+14,'text-anchor':'middle'},d);
+  if(d===1||d===9||d===12)el(s,'text',{x:x+bw/2,y:Y(p)-4,'text-anchor':'middle',class:'lbl'},String(p).replace('.',',')+'%')});
+ el(s,'text',{x:(L+R)/2,y:B+28,'text-anchor':'middle'},'ngày học');})();
+
+// Heatmap
+(()=>{const s=document.getElementById('heat');const days=[...new Set(HEAT.map(r=>r[0]))],mins=[0,1,2,3,4,5,6,7,8];
+ const L=44,T=8,cw=(510-L)/mins.length,ch=(262-T)/days.length,max=103;
+ const lo=getComputedStyle(s).getPropertyValue('--seq-lo').trim(),hi=getComputedStyle(s).getPropertyValue('--seq-hi').trim();
+ const mix=(a,b,t)=>{const h=x=>[1,3,5].map(i=>parseInt(x.slice(i,i+2),16));const A=h(a),B=h(b);return'#'+A.map((v,i)=>Math.round(v+(B[i]-v)*t).toString(16).padStart(2,'0')).join('')};
+ const m=new Map(HEAT.map(([d,mi,n])=>[d+'-'+mi,n]));
+ days.forEach((d,r)=>{el(s,'text',{x:L-6,y:T+r*ch+ch/2+4,'text-anchor':'end'},'Ngày '+d);
+  mins.forEach((mi,c)=>{const n=m.get(d+'-'+mi)||0;const rc=el(s,'rect',{x:L+c*cw+1,y:T+r*ch+1,width:cw-2,height:ch-2,rx:2,fill:n?mix(lo,hi,Math.sqrt(n/max)):'var(--surface-0)'});tip(rc,`Ngày học ${d}, phút ${mi}${mi===8?'+':''}: ${n} tin`)})});
+ mins.forEach((mi,c)=>el(s,'text',{x:L+c*cw+cw/2,y:262+14,'text-anchor':'middle'},mi===8?'8+':mi));
+ el(s,'text',{x:(L+510)/2,y:262+28,'text-anchor':'middle'},'phút trong video');})();
+
+// Funnel
+(()=>{const s=document.getElementById('funnel');const L=130,R=470,h=22,g=8;
+ FUN.forEach(([k,n,f],i)=>{const y=i*(h+g)+4,w=n/317*(R-L);el(s,'text',{x:L-8,y:y+h/2+4,'text-anchor':'end'},k);hbar(s,L,y,w,h,f,`${k}: ${n} người`);
+  el(s,'text',{x:L+w+6,y:y+h/2+4,class:'lbl'},`${n}`+(i?` · ${(n/317*100).toFixed(1).replace('.',',')}%`:''))});})();
+
+// Notebook daily lines
+(()=>{const s=document.getElementById('nb');const L=30,R=505,T=8,B=126,max=45;const X=i=>L+i/(NB.length-1)*(R-L),Y=v=>B-v/max*(B-T);
+ [0,15,30,45].forEach(v=>{el(s,'line',{x1:L,x2:R,y1:Y(v),y2:Y(v),stroke:'var(--grid)'});el(s,'text',{x:L-6,y:Y(v)+4,'text-anchor':'end'},v)});
+ NB.forEach((r,i)=>{if(i%2===0||r[0]===27)el(s,'text',{x:X(i),y:B+14,'text-anchor':'middle'},r[0]+'/11')});
+ ['--series-1','--series-2','--series-3'].forEach((c,k)=>{el(s,'path',{d:NB.map((r,i)=>(i?'L':'M')+X(i)+','+Y(r[k+1])).join(''),fill:'none',stroke:`var(${c})`,'stroke-width':2,'stroke-linejoin':'round'});
+  NB.forEach((r,i)=>{const p=el(s,'circle',{cx:X(i),cy:Y(r[k+1]),r:4,fill:`var(${c})`,stroke:'var(--surface-1)','stroke-width':2});tip(p,`${r[0]}/11: mở ${r[1]} · nhận xét ${r[2]} · viết lại ${r[3]}`)})});
+ el(s,'text',{x:X(10)+8,y:Y(45)+4,class:'lbl'},'27/11: 45 người mở');})();
+</script>
+</body>
+</html>
