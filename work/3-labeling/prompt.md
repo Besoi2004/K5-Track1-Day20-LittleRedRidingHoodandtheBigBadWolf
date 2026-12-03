@@ -1,6 +1,6 @@
 # Prompt gắn nhãn
 
-**Model:** _(Linh điền tên model khi chạy)_ · **Phạm vi:** mẫu 300 tin ngẫu nhiên từ `05_tutor_chat.csv` sau khi bỏ `dev`, `labcoach-k3` (cách chọn và hạt giống: Linh điền), cộng 30 tin của phiếu gắn tay để đo độ khớp · **Chạy bằng:** _(Linh điền: theo lô … tin / Claude Code đọc file / code gọi API)_
+**Model:** Claude Sonnet 5.5 · **Phạm vi:** mẫu 300 tin ngẫu nhiên từ `05_tutor_chat.csv` sau khi bỏ `dev`, `labcoach-k3` (từ 07/10, `random.seed(20)`, xem `work/analysis/sample.py`), cộng 30 tin của phiếu gắn tay để đo độ khớp · **Chạy bằng:** subagent của Claude Code đọc file, theo lô 30 tin
 
 **Cách đưa dữ liệu vào:** mỗi tin là một khối `<tin>` gồm `ma_tin`, `kieu`, `agent_duoc_goi`, `dang_lam_bai`, `loi_ai_dang_duoc_tra_loi`, `tin_truoc` (tin trước của cùng người, cùng video, cách ≤ 45 phút) và `cau_hoc_vien_viet`. Theo lô 30 tin. **Không** đưa mã người học, không đưa câu AI trả lời (không cần cho bộ nhãn, chỉ tốn chỗ và thêm chữ có thể lái model).
 
