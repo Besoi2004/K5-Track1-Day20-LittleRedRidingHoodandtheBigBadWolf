@@ -33,7 +33,9 @@
 
 Model: Claude Sonnet 5.5, chạy bằng một subagent của Claude Code, chỉ nhận prompt v1 và 15 tin trong một lô, không nhận nhãn tay.
 
-**Khớp bộ A với nhãn chốt: 13/15 (86,7%).** Bộ B chưa có nhãn tay nên chưa đo.
+**Khớp bộ A với nhãn chốt: 13/15 (86,7%).** **Sau khi sửa nhãn chốt T00399 (xem dưới): 14/15 (93,3%).**
+
+**Sửa nhãn chốt T00399 từ `hoi_sau` thành `tu_hoi`.** Cả hai người đều gắn `hoi_sau` (bị từ nối "thế" lái). Khi xem lỗi v1, nhóm đọc lại luật 3 ("sang ý khác, dù cùng video, là `tu_hoi`"): tin trước hỏi các phần của prompt, tin này hỏi pipeline tuần tự, là khái niệm khác. Sửa vì **luật**, không phải vì model nói vậy. Đây là bài học: hai người khớp nhau vẫn có thể cùng sai khi luật có chỗ dễ đọc lướt. Số khớp người với người giữ nguyên 27/30, vì cả hai cùng gắn một nhãn. Bộ B chưa có nhãn tay nên chưa đo.
 
 | Mã tin | Nhãn chốt | Model gắn | Vì sao có thể sai |
 |---|---|---|---|

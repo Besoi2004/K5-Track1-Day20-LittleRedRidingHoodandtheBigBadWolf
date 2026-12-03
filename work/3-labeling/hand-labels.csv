@@ -3,7 +3,7 @@ stt,ma_tin,nhan_nguoi_1,nhan_nguoi_2,nhan_chot,ghi_chu
 2,T00288,tu_hoi,tu_hoi,tu_hoi,
 3,T00370,coc_loc,coc_loc,coc_loc,
 4,T00186,ngoai_bai,ngoai_bai,ngoai_bai,
-5,T00399,hoi_sau,hoi_sau,hoi_sau,
+5,T00399,hoi_sau,hoi_sau,tu_hoi,"Sửa sau khi đọc lại luật 3: hai người cùng gắn hoi_sau nhưng tin hỏi khái niệm khác tin trước, chỉ có từ nối ""thế"". Chốt tu_hoi"
 6,T02140,tu_hoi,tu_hoi,tu_hoi,
 7,T01848,bam_nut,bam_nut,bam_nut,
 8,T00858,ngoai_bai,ngoai_bai,ngoai_bai,
